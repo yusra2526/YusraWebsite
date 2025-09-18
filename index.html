@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        background-color: darkslategrey;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        flex-direction: column;
+      }
+
+      h1 {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: bisque;
+        margin: 20px 0;
+        font-size: 40px;
+      }
+
+      h2 {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: bisque;
+        margin: 20px 0;
+        font-size: 20px;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .button-container button {
+        padding: 10px 20px;
+        margin-top: 30px;
+        margin-left: 10px;
+        margin-right: 10px;
+        font-size: 16px;
+        background-color: beige;
+        color: darkslategrey;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .button-container button:hover {
+        background-color: bisque;
+      }
+
+      .code-review-section {
+        display: flex;
+        position: relative;
+        justify-content: center;
+        align-items: flex-end;
+        width: 100%;
+        height: 100%;
+      }
+
+      .code-review-section img {
+        max-width: 30%;
+        margin-bottom: 20px;
+        margin-top: 70px;
+      }
+
+      .container {
+        position: relative;
+      }
+
+      .dropdown {
+        display: none; /* Hide dropdowns by default */
+        position: absolute; /* Position dropdowns absolutely */
+        top: 0%; /* Center vertically */
+        left: 50%; /* Center horizontally */
+        transform: translate(-50%, 0%); /* Center the dropdown precisely */
+        width: 70%; /* Adjust width as needed */
+        height: 80%;
+        max-width: 600px; /* Limit maximum width */
+        max-height: 60vh; /* Limit maximum height */
+        overflow-y: auto; /* Enable vertical scrolling */
+        padding: 20px; /* Increase padding for better readability */
+        background-color: beige;
+        border: 1px solid #ccc;
+        z-index: 10;
+        border-radius: 6px;
+        margin-top: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer {
+        color: bisque;
+        text-align: center;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: darkslategrey;
+        padding: 10px 0;
+      }
+
+      h3 {
+        margin-top: 10px;
+        color: black;
+      }
+
+      section {
+        margin: 20px 0;
+      }
+
+      li {
+        color: darkslategrey;
+      }
+
+      .icon-container {
+        display: flex;
+        justify-content: center;
+        margin-left: 30px;
+        gap: 10px; /* Increased gap for better spacing */
+      }
+
+      .icon {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .icon a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .icon img {
+        width: 80px; /* Adjusted size for better visibility */
+        height: 40px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .icon img:hover {
+        transform: scale(1.2); /* Increased scale for better effect */
+      }
+
+      /* Container for languages section */
+      .languages {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Each language skill entry */
+      .language-skill {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        color: darkslategrey;
+      }
+
+      /* Language name styling */
+      .language-name {
+        width: 20%;
+        margin-left: 20px;
+      }
+
+      /* Language bar container */
+      .language-bar {
+        width: 70%;
+        background-color: bisque;
+        border-radius: 25px;
+        border: 1px solid darkslategrey;
+        overflow: hidden;
+        height: 10px;
+      }
+
+      /* Language level bar */
+      .language-level {
+        height: 100%;
+        background-color: darkslategrey;
+        border-radius: 24px;
+        text-align: center;
+        padding-right: 5px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      a {
+        color: darkslategrey;
+        text-decoration: none;
+      }
+    </style>
+    <title>Yusra Zainab</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hi! I'm Yusra Zainab!</h1>
+      <h2>Crafting code and chasing bugs, one line at a time! 🖥️'✨</h2>
+
+      <div class="button-container">
+        <button onclick="toggleDropdown('about')">About</button>
+        <button onclick="toggleDropdown('certifications')">
+          Certifications
+        </button>
+        <button onclick="toggleDropdown('skills')">Skills</button>
+        <button onclick="toggleDropdown('experience')">Experience</button>
+        <button onclick="toggleDropdown('accomplishments')">
+          Accomplishments
+        </button>
+        <button onclick="toggleDropdown('contact')">Contact</button>
+      </div>
+
+      <div class="code-review-section">
+        <img src="images/coding.svg" alt="Code Review Illustration" />
+
+        <!-- Dropdowns -->
+        <div class="dropdown" id="aboutDropdown">
+          <section class="about">
+            <h3>Education</h3>
+            <ul>
+              <li>
+                Bachelor of Engineering in Software Engineering, National
+                University of Sciences and Technology (NUST)
+              </li>
+              <li>A* in FSc</li>
+              <li>A* in Metric</li>
+            </ul>
+          </section>
+          <section class="hobbies">
+            <h3>Hobbies</h3>
+            <ul>
+              <li>Digital Art</li>
+              <li>Horse Riding</li>
+              <li>Sports</li>
+              <li>Reading</li>
+              <li>Photography</li>
+              <li>Voice Over</li>
+            </ul>
+          </section>
+          <section class="languages">
+            <h3>Languages</h3>
+            <div class="language-skill">
+              <span class="language-name">English</span>
+              <div class="language-bar">
+                <div class="language-level" style="width: 95%"></div>
+              </div>
+            </div>
+            <div class="language-skill">
+              <span class="language-name">Urdu</span>
+              <div class="language-bar">
+                <div class="language-level" style="width: 95%"></div>
+              </div>
+            </div>
+            <div class="language-skill">
+              <span class="language-name">Turkish</span>
+              <div class="language-bar">
+                <div class="language-level" style="width: 40%"></div>
+              </div>
+            </div>
+            <div class="language-skill">
+              <span class="language-name">Arabic</span>
+              <div class="language-bar">
+                <div class="language-level" style="width: 30%"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="dropdown" id="certificationsDropdown">
+          <section class="certifications">
+            <ul>
+              <li>
+                <h3>Python, Julia, ElevaTech</h3>
+                NUST
+              </li>
+              <li>
+                <h3>WordPress, SEO</h3>
+                Virtual University, DigiSkills
+              </li>
+              <li>
+                <h3>Graphic Design, Freelancing, Creative Writing</h3>
+                Virtual University, DigiSkills
+              </li>
+              <li>
+                <h3>Algebra</h3>
+                Saylor Academy
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="dropdown" id="skillsDropdown">
+          <section class="skills">
+            <h3>Soft Skills</h3>
+            <ul>
+              <li>Multitasking</li>
+              <li>Communication Skills</li>
+              <li>Analytical Skills</li>
+              <li>Problem Solving Skills</li>
+              <li>Work Under Pressure</li>
+              <li>Teamworking</li>
+            </ul>
+
+            <h3>Technical Skills</h3>
+            <ul>
+              <li>MS PowerPoint, MS Word, MS Excel</li>
+              <li>Python, Java, C++, Julia</li>
+              <li>HTML, CSS/Tailwind, JavaScript, TypeScript</li>
+              <li>React, Node.js, Next.js</li>
+              <li>Django, MERN</li>
+              <li>XML, Android Studio</li>
+              <li>AI/ML, LLMs</li>
+              <li>Voice Over, Dubbing</li>
+              <li>Canva, Figma, UI/UX</li>
+              <li>AutoCAD, Visual Paradigm</li>
+              <li>MySQL, PostgreSQL, Matlab, Wireshark</li>
+              <li>Git, GitHub, Docker</li>
+              <li>WordPress, PHP, Shopify, SEO</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="dropdown" id="experienceDropdown">
+          <section class="experience">
+            <ul>
+              <li>
+                <h3>RAISC</h3>
+                Full Stack Developer
+              </li>
+              <br />
+              <li>
+                <h3>LearnOBots</h3>
+                Assistant STEAM Trainer
+              </li>
+              <br />
+              <li>
+                <h3>CodeKids.pk</h3>
+                Instructor (Scratch, Python, Minecraft, MLforKids)
+              </li>
+              <br />
+              <li>
+                <h3>Pakistan Software Export Board</h3>
+                Data Fishing, Research
+              </li>
+              <br />
+              <li>
+                <h3>EmulationAI</h3>
+                Data Annotation
+              </li>
+              <br />
+              <li>
+                <h3>App Development</h3>
+                Periodontitis Detection Using AI
+              </li>
+              <br />
+            </ul>
+          </section>
+        </div>
+        <div class="dropdown" id="accomplishmentsDropdown">
+          <h3>Projects</h3>
+          <ul>
+            <li>
+              <a href="https://sb-gyara.vercel.app/" target="_blank"
+                >NUST Science Bee 11 Website</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://raisc-samplewebsite-yusra.vercel.app "
+                target="_blank"
+                >RAISC - Sample Website</a
+              >
+            </li>
+            <li>
+              <a href="https://noor-fatima.netlify.app/" target="_blank"
+                >Personal website for Noor Fatima (Architect)</a
+              >
+            </li>
+            <li>
+              <a href="https://fable-frame.vercel.app" target="_blank"
+                >AI Story Generator - Fable Frame</a
+              >
+            </li>
+            <li>
+              <a href="https://aliha-amaair.netlify.app" target="_blank"
+                >Gift Cards</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://yusra2526.github.io/Voice-Over-Portfolio/"
+                target="_blank"
+                >Voice Over Portfolio</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://sample-portfolio-website-yz.netlify.app"
+                target="_blank"
+                >Sample Portfolio Website</a
+              >
+            </li>
+            <li><a href="digiart.html">My Gallery</a></li>
+          </ul>
+
+          <h3>Publications</h3>
+          <ul>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/lessons-beyond-the-classroom-my-journey-as-an-assistant-steam-trainer-learnobots-9b198f73a3c9"
+                >Lessons Beyond the Classroom: My Journey as an Assistant STEAM
+                Trainer @ LearnOBots</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/from-finals-to-first-job-my-interview-adventure-as-an-assistant-steam-trainer-learnobots-63dda921ceb9"
+                >From Finals to First Job: My Interview Adventure as an
+                Assistant STEAM Trainer @ LearnOBots</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/my-one-year-journey-as-an-online-instructor-at-codekids-pk-2e4bf05fb0bf"
+                >My One-Year Journey as an Online Instructor @ CodeKids Pk</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/quick-overview-of-latex-syntax-ff894c08866b"
+                >Quick Overview of LaTeX Syntax</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/the-anatomy-of-a-large-scale-hypertextual-web-search-engine-summary-66c8e56ea5db"
+                >The Anatomy of a Large-Scale Hypertextual Web Search Engine:
+                Summary</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/ai-and-machine-learning-in-automated-grading-c2a3d3e0ccd9"
+                >AI and Machine Learning in Automated Grading</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/is-it-ok-to-use-ai-for-assignments-the-fine-line-between-learning-and-cheating-416ed3ea99a7"
+                >Is it OK to Use AI for Assignments? The Fine Line Between
+                Learning and Cheating</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/steps-to-make-better-ai-for-subjective-assessment-grading-99008303f2af"
+                >Steps to Make Better AI for Subjective Assessment Grading</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/ai-and-exam-automation-a-new-era-in-education-5408d1fc5bd8"
+                >AI and Exam Automation: A New Era in Education</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/minecraft-education-vs-scratch-a-comparative-analysis-for-coding-education-fd4b4cfdb1de"
+                >Minecraft Education vs Scratch: A Comparative Analysis for
+                Coding Education</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/showcase-your-journey-personal-portfolio-website-17555a582ae2"
+                >Showcase Your Journey: Personal Portfolio Website</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://medium.com/@yusrazainab/breaking-barriers-turning-american-sign-language-asl-into-voice-2dbea8076356"
+                >Breaking Barriers: Turning American Sign Language (ASL) into
+                Voice</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="dropdown" id="contactDropdown">
+          <section class="contact">
+            <div class="icon-container">
+              <div class="icon">
+                <a
+                  href="mailto:yusrazainab.xb.senior@gmail.com"
+                  target="_blank"
+                >
+                  <img src="images/email.png" alt="Email" />
+                </a>
+              </div>
+              <div class="icon">
+                <a
+                  href="https://www.instagram.com/yuza.zainy.25"
+                  target="_blank"
+                >
+                  <img src="images/insta.png" alt="Insta" />
+                </a>
+              </div>
+              <div class="icon">
+                <a
+                  href="https://www.linkedin.com/in/yusra-zainab-1554aa297"
+                  target="_blank"
+                >
+                  <img src="images/linkedin.png" alt="Linkedin" />
+                </a>
+              </div>
+              <div class="icon">
+                <a href="tel:+923362907556" target="_blank">
+                  <img src="images/phone.png" alt="Phone" />
+                </a>
+              </div>
+              <div class="icon">
+                <a href="https://github.com/yusra2526" target="_blank">
+                  <img src="images/github.png" alt="Github" />
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Yusra Zainab. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      function toggleDropdown(dropdownId) {
+        var dropdown = document.getElementById(dropdownId + 'Dropdown')
+        if (dropdown.style.display === 'block') {
+          dropdown.style.display = 'none'
+        } else {
+          closeAllDropdowns()
+          dropdown.style.display = 'block'
+        }
+      }
+
+      function closeAllDropdowns() {
+        var dropdowns = document.querySelectorAll('.dropdown')
+        dropdowns.forEach(function (dropdown) {
+          dropdown.style.display = 'none'
+        })
+      }
+    </script>
+  </body>
+</html>

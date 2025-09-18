@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Art</title>
+    <style>
+        body {
+            background-color: darkslategrey;
+            color: bisque;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        h1 {
+            padding: 10px 0;
+            border-top: 2px solid beige;
+            border-bottom: 2px solid beige;
+            width: 100%;
+            max-width: 800px;
+            position: absolute;
+            top: 20px;
+            background-color: darkslategrey;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .content-container {
+          z-index:1;
+            background-color: bisque;
+            color: darkslategrey;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 100px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .divide {
+            height: 2px;
+            width: 100%;
+            background-color: darkslategrey;
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+          text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .gallery img {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            border: 2px solid darkslategrey;
+            filter: grayscale(30%);
+            margin: 10px 0;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .profile-button {
+          z-index:1;
+            background-color: beige;
+            color: darkslategrey;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .profile-button:hover {
+            background-color: bisque;
+        }
+
+        button {
+            background-color: darkslategrey;
+            color: bisque;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: lightgrey;
+            color: darkslategrey;
+        }
+
+        .info-panel {
+          text-align:center;
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .info-panel img {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            border: 2px solid darkslategrey;
+            filter: grayscale(30%);
+            margin: 10px 0;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .info-panel img:hover {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+  
+        .footer {
+            color: bisque;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: darkslategrey;
+        }
+
+        a {
+            color: darkslategrey;
+            text-decoration: none;
+        }
+       
+.button-panel {
+    text-align: center; /* Center aligns the buttons */
+}
+
+.button-panel button {
+    background-color: darkslategrey;
+    color: bisque;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button-panel button:hover {
+    background-color: lightgrey;
+    color: darkslategrey;
+}
+
+    </style>
+    <script>
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+    <h1>My Gallery</h1>
+
+    <div class="content-container">
+        <div class="button-panel">
+            <button onclick="togglePanel('panel1')">🎨</button>
+            <button onclick="togglePanel('panel2')">🖥️</button>
+            <button onclick="togglePanel('panel3')">📸</button>
+        </div>
+
+        <div id="panel1" class="info-panel">
+            <h2>Urban</h2>
+            <div class="gallery">
+                <img src="images/art/nightbuilding.png" alt="Paint Image 1">
+              <p>In the quiet of night, with buildings silhouetted against the stars, I find clarity and inspiration in solitude.</p>
+            </div>
+        </div>
+
+        <div id="panel2" class="info-panel">
+            <h2>Fleur emportée par le vent.</h2>
+            <div class="gallery">
+                <img src="images/art/flower.png" alt="Coded Image 1">
+              <p>Amidst the wind's embrace, flowers sway gracefully, embodying the untamed spirit of freedom.
+                <a href="coded/flower.html" target="_blank" > (See in action)</a></p>
+            </div>
+        </div>
+
+        <div id="panel3" class="info-panel">
+            <h2>Wallpaper Coded</h2>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-01 at 5.30.58 PM.jpeg" alt="Wallpaper 1">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-03 at 5.33.40 PM.jpeg" alt="Wallpaper 2">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-03 at 5.33.43 PM.jpeg" alt="Wallpaper 3">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-11 at 2.04.47 PM.jpeg" alt="Wallpaper 4">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-11 at 2.04.47 PM.jpeg" alt="Wallpaper 5">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-12 at 2.02.10 PM.jpeg" alt="Wallpaper 6">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-13 at 4.04.43 PM.jpeg" alt="Wallpaper 7">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-13 at 10.18.27 PM.jpeg" alt="Wallpaper 8">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-14 at 7.37.56 PM.jpeg" alt="Wallpaper 9">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/WhatsApp Image 2025-09-16 at 11.50.48 PM.jpeg" alt="Wallpaper 10">
+            </div>
+            <div class="gallery">
+                <img src="images/wallpaper/Screenshot 2025-09-18 110942.png" alt="Wallpaper 11">
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="profile-button">Profile</a>
+
+    <footer class="footer">
+         <div>
+            <p>&copy; 2024 Yusra Zainab. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
